@@ -1,0 +1,46 @@
+classDiagram
+    direction LR
+    class users {
+        <<collection>>
+        +id: number
+        +username: string
+        +characters: list
+        +characters.id: number
+        +characters.name: string
+    }
+    class characters {
+        <<collection>>
+        +id: number
+        +name: string
+        +skin.model: string
+        +skin.color: string
+        +health: number
+        +user.id: number
+        +user.username: string
+        +role.class: string
+        +role.bonus: Bonus
+        +role.bonusValue: number
+        +weapons: list
+        +weapons.id: number
+        +weapons.name: string
+        +weapons.damage: number
+    }
+    class matches {
+        <<collection>>
+        +id: number
+        +name: string
+        +characters: list
+        +characters.id: number
+        +characters.name: string
+        +characters.username: string
+        +characters.role.class: string
+    }
+    class Bonus {
+        <<enumeration>>
+        Damage
+        Heal
+        Armour
+    }
+    users "1" -- "*" characters : play (users.characters.id = characters.id)
+    matches "*" -- "*" characters : take part (matches.characters.id = characters.id)
+    characters ..> Bonus : role.bonus
